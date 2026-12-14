@@ -1,0 +1,3218 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="metaThemeColor" name="theme-color" content="#48b5a3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="HI Goals" />
+  <title>HI — My Goals | Harshvardhan Ingole Patil</title>
+  <!-- Dynamic Favicon & Apple Touch Icon -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231c1917'/%3E%3Cstop offset='55%25' stop-color='%232e2926'/%3E%3Cstop offset='100%25' stop-color='%2348b5a3'/%3E%3C/linearGradient%3E%3ClinearGradient id='acc' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23d8f5ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='26' fill='url(%23bg)'/%3E%3Crect x='5' y='5' width='86' height='86' rx='22' fill='none' stroke='rgba(255,255,255,0.22)' stroke-width='2'/%3E%3Cpath d='M22 26 H33 V43 H49 V26 H60 V70 H49 V52 H33 V70 H22 Z' fill='url(%23acc)'/%3E%3Cpath d='M67 26 H78 V70 H67 Z' fill='%2348b5a3'/%3E%3Ccircle cx='72.5' cy='18' r='4.5' fill='%23f28482'/%3E%3C/svg%3E" />
+  <link id="appAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231c1917'/%3E%3Cstop offset='55%25' stop-color='%232e2926'/%3E%3Cstop offset='100%25' stop-color='%2348b5a3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='26' fill='url(%23bg)'/%3E%3Cpath d='M22 26 H33 V43 H49 V26 H60 V70 H49 V52 H33 V70 H22 Z' fill='%23ffffff'/%3E%3Cpath d='M67 26 H78 V70 H67 Z' fill='%2348b5a3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f6f3ee;
+      --bg-card: #ffffff;
+      --bg-soft: #fbf9f6;
+      --text-main: #23201e;
+      --text-muted: #6e6760;
+      --border-soft: #e7e1d8;
+
+      --theme-primary: #48b5a3;
+      --theme-primary-soft: #e3f5f2;
+      --theme-primary-dark: #16594e;
+
+      --w1-color: var(--theme-primary);
+      --w1-soft: var(--theme-primary-soft);
+      --w2-color: #f28482;
+      --w2-soft: #fde8e8;
+      --w3-color: #4ea8de;
+      --w3-soft: #e5f3fc;
+      --w4-color: #9b7ede;
+      --w4-soft: #f1ecfc;
+      --w5-color: #f4a261;
+      --w5-soft: #fff1e5;
+
+      --accent-mint: var(--theme-primary);
+      --accent-mint-soft: var(--theme-primary-soft);
+      --accent-rose: #e76f51;
+      --accent-rose-soft: #fdece8;
+      --shadow-card: 0 8px 24px rgba(35, 32, 30, 0.05);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(160deg, #faf7f2 0%, #f1ece4 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 98px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Designed Two-Letter (HI) App Icon & Custom Logo Slot */
+    .hi-app-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #1c1917 0%, #2f2a27 58%, var(--theme-primary) 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px;
+      box-shadow: 0 6px 16px rgba(28, 25, 23, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hi-letter-h {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1;
+      color: #ffffff;
+      letter-spacing: -0.04em;
+    }
+
+    .hi-letter-i {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--theme-primary-soft);
+      position: relative;
+    }
+
+    .hi-letter-i::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #f28482;
+    }
+
+    .custom-app-logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      object-fit: cover;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 6px 16px rgba(28, 25, 23, 0.16);
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    /* Extra-Small Owner Icon (Placed Right Before मालक / Owner) */
+    .owner-tiny-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--theme-primary);
+      flex-shrink: 0;
+      background: #141414;
+      display: inline-grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      vertical-align: middle;
+    }
+
+    .brand-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    /* Color Swatches */
+    .color-swatches-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .swatch-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 0 1.5px #d4ccc0;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .swatch-btn.active {
+      box-shadow: 0 0 0 2.5px var(--text-main);
+      transform: scale(1.1);
+    }
+
+    .color-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #dcd4c8;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .color-picker-input {
+      width: 30px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Top Utility Bar */
+    .top-utility {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 14px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .owner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
+    }
+
+    .heymorning-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--theme-primary);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .current-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--theme-primary-soft);
+      color: var(--theme-primary-dark);
+      border: 1px solid var(--theme-primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .seg-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--theme-primary);
+      color: #ffffff;
+    }
+
+    /* Auth Section */
+    .auth-wrapper {
+      max-width: 540px;
+      margin: 24px auto 60px;
+      padding: 0 20px;
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--theme-primary-soft);
+      color: var(--theme-primary-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .auth-title {
+      font-size: 26px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .auth-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #dcd4c8;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: 2px solid var(--theme-primary-soft);
+      border-color: var(--theme-primary);
+      background: #ffffff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--theme-primary);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      border: 1px solid #dcd4c8;
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      border: 1px solid #f0b7ad;
+      background: var(--accent-rose-soft);
+      color: #9b2c19;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--theme-primary-dark);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .msg-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .msg-ok {
+      background: var(--theme-primary-soft);
+      color: var(--theme-primary-dark);
+    }
+
+    .msg-err {
+      background: var(--accent-rose-soft);
+      color: #9b2c19;
+    }
+
+    /* Main Container */
+    .app-container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 16px 20px 30px;
+      transition: max-width 0.2s ease;
+    }
+
+    body.force-mobile .app-container {
+      max-width: 450px;
+      padding: 12px 12px 28px;
+    }
+
+    body.force-mobile .hm-top-grid,
+    body.force-mobile .hm-mid-grid,
+    body.force-mobile .grid-2 {
+      grid-template-columns: 1fr !important;
+    }
+
+    body.force-mobile .weekly-targets-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    body.force-laptop .app-container {
+      max-width: 1460px;
+    }
+
+    .main-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .month-select {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--theme-primary);
+      background: var(--bg-soft);
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .alarm-banner {
+      background: linear-gradient(90deg, #fff1e5 0%, #fdece8 100%);
+      border: 2px solid var(--w5-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Dashboard Grids */
+    .hm-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 270px 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+      align-items: stretch;
+    }
+
+    .hm-mid-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 1120px) {
+      .hm-top-grid, .hm-mid-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Centered Monthly Progress Circle */
+    .center-ring-card {
+      background: linear-gradient(155deg, #ffffff 0%, #f9f6f0 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .center-ring-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .main-progress-ring {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--theme-primary) var(--main-pct, 0%), #e8e2d8 0);
+      transition: background 0.3s ease;
+    }
+
+    .main-progress-ring-inner {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-ring-pct {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-main);
+    }
+
+    .main-ring-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--theme-primary);
+      margin-top: 4px;
+    }
+
+    .center-ring-foot {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Weekly Bars */
+    .weekly-bars-wrap {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 168px;
+      padding: 12px 6px 6px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+    }
+
+    .wbar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+
+    .wbar-pct {
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .wbar-track {
+      width: 100%;
+      max-width: 42px;
+      height: 106px;
+      background: #ede8df;
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .wbar-fill {
+      width: 100%;
+      border-radius: 10px 10px 4px 4px;
+      transition: height 0.25s ease;
+      min-height: 4px;
+    }
+
+    .wbar-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Top 10 Habits */
+    .top10-list {
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .top10-item {
+      display: grid;
+      grid-template-columns: 1fr 58px 40px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #ece6dc;
+    }
+
+    .top10-name {
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mini-prog-track {
+      height: 7px;
+      background: #ece7de;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-prog-fill {
+      height: 100%;
+      background: var(--theme-primary);
+      border-radius: 999px;
+    }
+
+    .top10-pct {
+      font-weight: 800;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    /* Calendar */
+    .cal-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 0.9;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-soft);
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+
+    .cal-cell.today {
+      border: 2px solid var(--theme-primary);
+    }
+
+    .cal-cell.selected-day {
+      outline: 2.5px solid var(--w3-color);
+    }
+
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .cal-day-pct {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+
+    .cal-detail-strip {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Daily Progress */
+    .daily-prog-list {
+      max-height: 350px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .day-prog-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      font-size: 12px;
+      border-bottom: 1px solid #f4f0e8;
+    }
+
+    .day-prog-label {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .day-prog-track {
+      height: 10px;
+      background: #f0ece4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .day-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .day-prog-pct {
+      font-weight: 800;
+      text-align: right;
+    }
+
+    /* Daily Habits Matrix */
+    .week-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .week-btn {
+      border: 1px solid #dcd4c8;
+      background: var(--bg-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .week-btn.active {
+      background: var(--theme-primary);
+      color: #ffffff;
+      border-color: var(--theme-primary);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+
+    .habit-matrix-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+      background: #ffffff;
+    }
+
+    .habit-matrix-table th,
+    .habit-matrix-table td {
+      border-bottom: 1px solid #eee8de;
+      border-right: 1px solid #f3eee6;
+      padding: 7px 5px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .habit-matrix-table th:first-child,
+    .habit-matrix-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+      width: 195px;
+      min-width: 155px;
+      max-width: 210px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.32;
+      border-right: 2px solid #dfd7cb;
+      box-shadow: 4px 0 10px rgba(35, 32, 30, 0.04);
+    }
+
+    .habit-matrix-table th {
+      background: var(--bg-soft);
+      font-weight: 800;
+      color: var(--text-muted);
+      min-width: 34px;
+    }
+
+    .habit-matrix-table td:not(:first-child) {
+      min-width: 34px;
+      width: 34px;
+      white-space: nowrap;
+    }
+
+    .task-cell-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .task-cell-title {
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .hbox-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.8px solid var(--box-color, #cfc6b8);
+      background: #ffffff;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hbox-btn.done {
+      background: var(--box-color, var(--theme-primary));
+      border-color: var(--box-color, var(--theme-primary));
+    }
+
+    .mini-actions {
+      display: inline-flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid #e2dbd0;
+      background: var(--bg-soft);
+      border-radius: 6px;
+      padding: 2px 5px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Separate Weekly Target Circles */
+    .weekly-targets-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .weekly-targets-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .wt-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--wt-color, var(--theme-primary));
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .wt-title {
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .wt-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--wt-color) var(--pct, 0%), #e8e2d8 0);
+    }
+
+    .wt-ring-inner {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Manual Tasks, Timetable, Admin, Settings */
+    .task-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 8px;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--w3-soft);
+      color: #205c82;
+    }
+
+    .badge.high {
+      background: var(--w2-soft);
+      color: #9b2c19;
+    }
+
+    .badge.med {
+      background: var(--w5-soft);
+      color: #8c4b14;
+    }
+
+    .slot-card {
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--w3-color);
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slot-card.active-slot {
+      border-left-color: var(--theme-primary);
+      background: var(--theme-primary-soft);
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-box {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .summary-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* Fixed Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -6px 24px rgba(35, 32, 30, 0.08);
+      padding: 8px 12px;
+    }
+
+    .bottom-nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .bottom-nav-btn {
+      border: 1px solid transparent;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      padding: 8px 6px;
+      border-radius: var(--radius-md);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .bottom-nav-btn .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .bottom-nav-btn.active {
+      background: var(--theme-primary);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-utility">
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <div class="owner-chip">
+        <span data-slot="owner-icon"></span>
+        <span id="topOwnerText">मालक: हर्षवर्धन इंगोले पाटील</span>
+        <span class="heymorning-tag">HEY MORNING</span>
+      </div>
+      <div class="current-date-pill">
+        <span>🗓️</span>
+        <span id="topCurrentDateText"></span>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <div class="seg-switch" role="group" aria-label="Device View Switch">
+        <button type="button" class="seg-btn active" id="btnDevAuto" onclick="setDeviceMode('auto')">Auto</button>
+        <button type="button" class="seg-btn" id="btnDevMobile" onclick="setDeviceMode('mobile')">📱 Mobile</button>
+        <button type="button" class="seg-btn" id="btnDevLaptop" onclick="setDeviceMode('laptop')">💻 Laptop</button>
+      </div>
+
+      <div class="seg-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="seg-btn active" id="btnLangMr" onclick="setLanguage('mr')">मराठी</button>
+        <button type="button" class="seg-btn" id="btnLangEn" onclick="setLanguage('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH SECTION -->
+  <section id="authSection" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-badge" id="authBadge">
+        <span data-slot="owner-icon"></span>
+        <span>संरक्षित ॲप • मालक: हर्षवर्धन इंगोले पाटील</span>
+      </div>
+      <h1 class="auth-title">
+        <span data-slot="app-logo"></span>
+        <span id="authTitle">My Goals</span>
+      </h1>
+      <p class="auth-sub" id="authSub">नोटिफिकेशन, कस्टम रिंगटोन, कॅलेंडर व प्रोग्रेस सर्कलसह सुरक्षित गोल ट्रॅकर.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabOwnerLogin" onclick="switchAuthTab('owner')">Owner लॉगिन</button>
+        <button type="button" class="auth-tab" id="tabAdminReg" onclick="switchAuthTab('admin-reg')">Admin नोंदणी</button>
+        <button type="button" class="auth-tab" id="tabAdminLogin" onclick="switchAuthTab('admin-login')">Admin लॉगिन</button>
+      </div>
+
+      <div id="panelOwnerAuth">
+        <div id="ownerSetupNotice" class="msg-box msg-ok hidden"></div>
+        <form onsubmit="handleOwnerAuth(event)">
+          <div class="form-group">
+            <label class="form-label" id="lblOwnerName">
+              <span data-slot="owner-icon"></span>
+              <span>मालक / Owner नाव</span>
+            </label>
+            <input type="text" class="form-input" value="Harshvardhan Ingole Patil" readonly />
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="lblOwnerPass">फिक्स Owner पासवर्ड</label>
+            <input type="password" id="ownerPassInput" class="form-input" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn-primary" id="btnOwnerSubmit">अनलॉक करा</button>
+        </form>
+        <button type="button" class="btn-link" id="btnForgotOwner" onclick="toggleForgotBox()">फॉरगॉट पासवर्ड?</button>
+
+        <div id="forgotBox" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 1px dashed #dcd4c8;">
+          <div class="form-group">
+            <label class="form-label" id="lblRecoveryCode">रिकव्हरी कोड (डीफॉल्ट: HARSH2026)</label>
+            <input type="text" id="recoveryCodeInput" class="form-input" placeholder="HARSH2026" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="lblNewFixedPass">नवीन फिक्स Owner पासवर्ड</label>
+            <input type="password" id="newOwnerPassInput" class="form-input" />
+          </div>
+          <button type="button" class="btn-secondary" style="width:100%;" id="btnResetOwnerPass" onclick="resetOwnerPassword()">नवीन फिक्स पासवर्ड सेव्ह करा</button>
+        </div>
+      </div>
+
+      <div id="panelAdminReg" class="hidden">
+        <form onsubmit="handleAdminRegister(event)">
+          <div class="form-group">
+            <label class="form-label" id="lblAdminRegName">Admin चे संपूर्ण नाव</label>
+            <input type="text" id="adminRegName" class="form-input" required placeholder="नाव / Full Name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="lblAdminRegPass">तुमचा स्वतःचा Admin पासवर्ड तयार करा</label>
+            <input type="password" id="adminRegPass" class="form-input" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn-primary" id="btnAdminRegSubmit">Admin नोंदणी करा</button>
+        </form>
+      </div>
+
+      <div id="panelAdminLogin" class="hidden">
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label class="form-label" id="lblAdminLoginName">Admin नाव</label>
+            <input type="text" id="adminLoginName" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="lblAdminLoginPass">तुमचा Admin पासवर्ड</label>
+            <input type="password" id="adminLoginPass" class="form-input" required />
+          </div>
+          <button type="submit" class="btn-primary" id="btnAdminLoginSubmit">Admin लॉगिन करा</button>
+        </form>
+      </div>
+
+      <div id="authMessage" class="msg-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- MAIN APP SECTION -->
+  <main id="appSection" class="app-container hidden">
+    <header class="main-header">
+      <div>
+        <div class="brand-title">
+          <span data-slot="app-logo"></span>
+          <span id="appBrandTitle">My Goals</span>
+          <span class="heymorning-tag">HEY MORNING</span>
+        </div>
+        <div class="brand-sub">
+          <span data-slot="owner-icon"></span>
+          <span id="appBrandSub">मालक: हर्षवर्धन इंगोले पाटील</span>
+          <span class="badge" id="headerLiveDateBadge"></span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <select id="monthSelector" class="month-select" onchange="changeActiveMonth(this.value)" aria-label="Select Month">
+          <option value="January">January (जानेवारी)</option>
+          <option value="February">February (फेब्रुवारी)</option>
+          <option value="March">March (मार्च)</option>
+          <option value="April">April (एप्रिल)</option>
+          <option value="May">May (मे)</option>
+          <option value="June">June (जून)</option>
+          <option value="July">July (जुलै)</option>
+          <option value="August">August (ऑगस्ट)</option>
+          <option value="September">September (सप्टेंबर)</option>
+          <option value="October">October (ऑक्टोबर)</option>
+          <option value="November">November (नोव्हेंबर)</option>
+          <option value="December" selected>December (डिसेंबर)</option>
+        </select>
+        <span class="badge" id="activeRoleBadge">Role: Owner</span>
+        <span class="badge" id="activeWorkspaceBadge" style="background:var(--theme-primary-soft); color:var(--theme-primary-dark);">Workspace: Owner</span>
+        <button type="button" class="btn-secondary" id="btnQuickBackup" onclick="exportBackupForCurrentUser()">⬇️ Backup</button>
+        <button type="button" class="btn-secondary" id="btnSoundToggle" onclick="toggleAlarmSound()">🔔 Sound: ON</button>
+        <button type="button" class="btn-secondary" id="btnLockApp" onclick="lockApp()">🔒 लॉक करा</button>
+      </div>
+    </header>
+
+    <!-- Live Alarm & Notification Banner -->
+    <div id="alarmBanner" class="alarm-banner hidden">
+      <div>
+        <strong id="alarmBannerTitle">⏰ Timetable Notification!</strong>
+        <div id="alarmBannerBody" style="font-size: 13px;"></div>
+      </div>
+      <button type="button" class="btn-secondary" id="btnDismissAlarm" onclick="dismissAlarm()">Dismiss</button>
+    </div>
+
+    <!-- VIEW 1: DASHBOARD, CALENDAR & TASKS -->
+    <section id="viewDashboard">
+      <div class="hm-top-grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="weeklyChartTitle">WEEKLY COMPLETION (W1–W5)</span>
+          </div>
+          <div class="weekly-bars-wrap" id="weeklyBarsChart"></div>
+        </div>
+
+        <div class="center-ring-card">
+          <div class="center-ring-label" id="centerRingTitle">MONTHLY PROGRESS</div>
+          <div class="main-progress-ring" id="mainProgressRing">
+            <div class="main-progress-ring-inner">
+              <div class="main-ring-pct" id="mainRingPctText">0%</div>
+              <div class="main-ring-sub" id="mainRingMonthLabel">December</div>
+            </div>
+          </div>
+          <div class="center-ring-foot" id="mainRingFootText">0 / 0 Completed</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="top10Title">TOP 10 HABITS</span>
+            <span class="badge" id="kpiHabitsCountBadge">0 Habits</span>
+          </div>
+          <div class="top10-list" id="top10HabitsList"></div>
+        </div>
+      </div>
+
+      <div class="hm-mid-grid">
+        <div class="card">
+          <div class="cal-header-bar">
+            <div class="card-title" style="margin-bottom:0;">
+              <span id="calendarCardTitle">📅 कॅलेंडर (Calendar)</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="icon-btn" onclick="stepMonth(-1)">◀</button>
+              <strong id="calMonthYearLabel" style="font-size:13px;">December 2026</strong>
+              <button type="button" class="icon-btn" onclick="stepMonth(1)">▶</button>
+            </div>
+          </div>
+          <div class="cal-weekdays" id="calWeekdaysRow"></div>
+          <div class="cal-days-grid" id="calDaysGrid"></div>
+          <div class="cal-detail-strip" id="calDetailStrip"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="dailyProgTitle">DAILY PROGRESS (1–31)</span>
+          </div>
+          <div class="daily-prog-list" id="dailyProgressList"></div>
+        </div>
+      </div>
+
+      <!-- Daily Habits Matrix -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span id="gridSectionTitle">DAILY HABITS (१ ते ३१ हॉरीझॉन्टल बॉक्सेस)</span>
+        </div>
+
+        <form onsubmit="addDailyHabit(event)" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input type="text" id="newHabitName" class="form-input" style="flex:2; min-width:200px;" required placeholder="कितीही मोठे टास्क नाव लिहा / Enter habit or task..." />
+          <input type="text" id="newHabitCategory" class="form-input" style="flex:1; min-width:120px;" placeholder="Category (Study / Health)" />
+          <button type="submit" class="btn-secondary" style="background:var(--theme-primary); color:#fff; border:none;" id="btnAddDailyHabit">+ Add Habit</button>
+        </form>
+
+        <div class="week-bar" id="weekFilterBar"></div>
+
+        <div class="table-wrap">
+          <table class="habit-matrix-table">
+            <thead>
+              <tr id="habitGridHead"></tr>
+            </thead>
+            <tbody id="habitGridBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Separate Weekly Target Circles Section -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span id="weeklyTargetsTitle">WEEKLY TARGET CIRCLES (साप्ताहिक सर्कल्स)</span>
+        </div>
+        <div class="weekly-targets-grid" id="weeklyTargetsGrid"></div>
+      </div>
+
+      <!-- Today's Manual Tasks -->
+      <div class="card">
+        <div class="card-title">
+          <span id="todayManualTitle">✍️ आजची मॅन्युअल कामे (Today's Manual Tasks)</span>
+          <span class="badge" id="manualTasksCountBadge">0 / 0</span>
+        </div>
+        <form onsubmit="addManualTask(event)" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input type="text" id="manualTaskInput" class="form-input" style="flex:2; min-width:180px;" required placeholder="आजचे काम लिहा / Write today's task..." />
+          <select id="manualTaskPriority" class="form-select" style="flex:1; min-width:110px;">
+            <option value="high">High</option>
+            <option value="med" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <button type="submit" class="btn-secondary" style="background:var(--theme-primary); color:#fff; border:none;" id="btnAddManualTask">+ जोडा</button>
+        </form>
+        <div id="manualTasksList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TIMETABLE & ALARMS -->
+    <section id="viewTimetable" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span id="addSlotTitle">➕ टाइम टेबल स्लॉट व अलार्म जोडा</span>
+          </div>
+          <form onsubmit="addTimetableSlot(event)">
+            <div class="form-group">
+              <label class="form-label" id="lblSlotTime">वेळ (24h HH:MM)</label>
+              <input type="time" id="slotTimeInput" class="form-input" required value="07:00" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="lblSlotTask">काम / ध्येयाचे नाव</label>
+              <input type="text" id="slotTaskInput" class="form-input" required placeholder="उदा. सकाळचा अभ्यास / Morning Study" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="lblSlotDays">पुनरावृत्ती दिवस</label>
+              <select id="slotDaysInput" class="form-select">
+                <option value="Daily">Daily (दररोज)</option>
+                <option value="Weekdays">Mon–Fri</option>
+                <option value="Weekends">Sat–Sun</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" id="btnSaveSlot">स्लॉट व अलार्म सेव्ह करा</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="liveTimelineTitle">⏱️ Live Timeline & Scheduled Notifications</span>
+            <button type="button" class="btn-secondary" onclick="requestBrowserNotificationPermission()">🔔 Enable Push Alert</button>
+          </div>
+          <div id="timetableList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: OWNER & ADMIN SUMMARY CONTROL -->
+    <section id="viewOwnerAdmin" class="hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span data-slot="owner-icon"></span>
+            <span id="ownerPanelTitle">Owner Control — Harshvardhan Ingole Patil</span>
+          </div>
+          <button type="button" class="btn-secondary" id="btnExportJson" onclick="exportBackupForCurrentUser()">⬇️ Export Backup (JSON)</button>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;" id="ownerPanelDesc">
+          येथे नोंदणीकृत Admins चे पूर्ण झालेले टास्क्स व टक्केवारी समरी (Percentage Summary) Owner ला दिसते.
+        </p>
+        <div id="ownerRestrictedNotice" class="msg-box msg-err hidden"></div>
+        <div id="adminRecordsContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SETTINGS -->
+    <section id="viewSettings" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span id="settingsTitle">⚙️ सेटिंग्स (Settings)</span>
+        </div>
+
+        <!-- Theme Color Picker Row (Available to Everyone) -->
+        <div class="setting-row" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong id="setThemeColorLabel">🎨 मनाप्रमाणे थीम कलर बदला (Change App Theme Color)</strong>
+              <div style="font-size:12px; color:var(--text-muted);" id="setThemeColorDesc">
+                तुमच्या आवडीचा रंग निवडा—ॲपचा मुख्य रंग, सर्कल्स व बटणे लगेच बदलतील.
+              </div>
+            </div>
+            <button type="button" class="icon-btn" onclick="applyThemeColor('#48b5a3')">Reset Default</button>
+          </div>
+
+          <div class="color-swatches-row" id="themeSwatchesRow">
+            <button type="button" class="swatch-btn" data-color="#48b5a3" style="background:#48b5a3;" title="Mint Teal" onclick="applyThemeColor('#48b5a3')"></button>
+            <button type="button" class="swatch-btn" data-color="#e76f51" style="background:#e76f51;" title="Coral Rose" onclick="applyThemeColor('#e76f51')"></button>
+            <button type="button" class="swatch-btn" data-color="#2563eb" style="background:#2563eb;" title="Royal Blue" onclick="applyThemeColor('#2563eb')"></button>
+            <button type="button" class="swatch-btn" data-color="#7c3aed" style="background:#7c3aed;" title="Vibrant Purple" onclick="applyThemeColor('#7c3aed')"></button>
+            <button type="button" class="swatch-btn" data-color="#d97706" style="background:#d97706;" title="Warm Amber" onclick="applyThemeColor('#d97706')"></button>
+            <button type="button" class="swatch-btn" data-color="#16a34a" style="background:#16a34a;" title="Emerald Green" onclick="applyThemeColor('#16a34a')"></button>
+            <button type="button" class="swatch-btn" data-color="#db2777" style="background:#db2777;" title="Berry Pink" onclick="applyThemeColor('#db2777')"></button>
+            <button type="button" class="swatch-btn" data-color="#1e293b" style="background:#1e293b;" title="Slate Charcoal" onclick="applyThemeColor('#1e293b')"></button>
+
+            <label class="color-picker-wrap">
+              <span id="customColorLbl">Custom:</span>
+              <input type="color" id="customThemeColorInput" class="color-picker-input" value="#48b5a3" oninput="applyThemeColor(this.value)" />
+              <span id="activeHexLabel">#48b5a3</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Owner Custom Icon & App Logo Uploader (Owner Only) -->
+        <div id="ownerBrandingBox" class="setting-row hidden" style="flex-direction:column; align-items:stretch;">
+          <div>
+            <strong id="setBrandingLabel">🖼️ Owner आयकॉन व ॲप लोगो स्वतः सेट करा (Owner Branding)</strong>
+            <div style="font-size:12px; color:var(--text-muted);" id="setBrandingDesc">
+              तुमचा स्वतःचा Owner आयकॉन आणि ॲप लोगो/इमेज येथे अपलोड करून थेट इम्प्लिमेंट करा.
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0; margin-top:4px;">
+            <div style="background:#ffffff; border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:12px;">
+              <div style="font-size:12px; font-weight:800; margin-bottom:6px;" id="setOwnerIconSubTitle">
+                १. स्वतःचा Owner आयकॉन इमेज ठेवा
+              </div>
+              <input type="file" id="ownerCustomIconInput" accept="image/*" style="font-size:12px; width:100%;" onchange="handleOwnerIconUpload(event)" />
+              <div class="brand-preview-box">
+                <span data-slot="owner-icon"></span>
+                <span style="font-size:12px; font-weight:700; flex:1;" id="ownerIconStatusText">Default Badge</span>
+                <button type="button" class="icon-btn" onclick="resetOwnerIconToDefault()">Reset</button>
+              </div>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:12px;">
+              <div style="font-size:12px; font-weight:800; margin-bottom:6px;" id="setAppLogoSubTitle">
+                २. स्वतःचा ॲप लोगो / इमेज ठेवा
+              </div>
+              <input type="file" id="appCustomLogoInput" accept="image/*" style="font-size:12px; width:100%;" onchange="handleAppLogoUpload(event)" />
+              <div class="brand-preview-box">
+                <span data-slot="app-logo"></span>
+                <span style="font-size:12px; font-weight:700; flex:1;" id="appLogoStatusText">HI Monogram</span>
+                <button type="button" class="icon-btn" onclick="resetAppLogoToDefault()">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong id="setDeviceLabel">डिव्हाइस लेआउट / Mobile & Computer Option</strong>
+            <div style="font-size:12px; color:var(--text-muted);" id="setDeviceDesc">मोबाईल किंवा लॅपटॉप/कम्प्युटर स्क्रीनप्रमाणे मांडणी निवडा.</div>
+          </div>
+          <div class="seg-switch">
+            <button type="button" class="seg-btn" id="setDevAuto" onclick="setDeviceMode('auto')">Auto</button>
+            <button type="button" class="seg-btn" id="setDevMobile" onclick="setDeviceMode('mobile')">📱 Mobile</button>
+            <button type="button" class="seg-btn" id="setDevLaptop" onclick="setDeviceMode('laptop')">💻 Laptop / PC</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong id="setLangLabel">भाषा / Language</strong>
+            <div style="font-size:12px; color:var(--text-muted);" id="setLangDesc">मराठी किंवा English निवडा.</div>
+          </div>
+          <div class="seg-switch">
+            <button type="button" class="seg-btn" id="setBtnMr" onclick="setLanguage('mr')">मराठी</button>
+            <button type="button" class="seg-btn" id="setBtnEn" onclick="setLanguage('en')">English</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong id="setNotifLabel">वेळेनुसार नोटिफिकेशन / Scheduled Notifications</strong>
+            <div style="font-size:12px; color:var(--text-muted);" id="setNotifDesc">ठरलेल्या वेळी मोबाईल किंवा लॅपटॉपवर नोटिफिकेशन मिळवा.</div>
+          </div>
+          <button type="button" class="btn-secondary" id="setBtnNotif" onclick="requestBrowserNotificationPermission()">🔔 Allow Notification</button>
+        </div>
+
+        <div class="setting-row">
+          <div style="flex:1; min-width:220px;">
+            <strong id="setRingtoneLabel">अलार्म रिंगटोन सेट करा / Alarm Ringtone</strong>
+            <div style="font-size:12px; color:var(--text-muted);" id="setRingtoneDesc">बिल्ट-इन रिंगटोन निवडा किंवा तुमची स्वतःची ऑडिओ फाइल अपलोड करा.</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <select id="ringtoneSelect" class="form-select" style="max-width:210px;" onchange="changeRingtoneType(this.value)">
+                <option value="chime">Classic Chime</option>
+                <option value="digital">Digital Alarm Pulse</option>
+                <option value="bell">Soft Morning Bell</option>
+                <option value="custom">Custom Uploaded Audio</option>
+              </select>
+              <input type="file" id="customRingtoneFile" accept="audio/*" style="font-size:12px; max-width:230px;" onchange="handleCustomRingtoneUpload(event)" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="setBtnSound" onclick="toggleAlarmSound()">🔔 Sound: ON</button>
+            <button type="button" class="btn-secondary" id="setBtnTestAlarm" onclick="triggerTestAlarm()">▶️ Test Ringtone</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong id="setClearCompletedLabel">पूर्ण झालेली आजची कामे साफ करा</strong>
+            <div style="font-size:12px; color:var(--text-muted);" id="setClearCompletedDesc">सध्याच्या खात्यातील पूर्ण झालेली मॅन्युअल कामे हटवा.</div>
+          </div>
+          <button type="button" class="btn-secondary" id="setBtnClearDone" onclick="clearCompletedManualTasks()">🧹 Clear Done Tasks</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong id="setBackupLabel">डेटा बॅकअप (JSON)</strong>
+            <div style="font-size:12px; color:var(--text-muted);" id="setBackupDesc">तुमच्या खात्याचा डेटा बॅकअप फाइल डाउनलोड करा.</div>
+          </div>
+          <button type="button" class="btn-secondary" id="setBtnBackup" onclick="exportBackupForCurrentUser()">⬇️ Download JSON</button>
+        </div>
+
+        <div id="ownerOnlyResetRow" class="setting-row hidden">
+          <div>
+            <strong style="color:#9b2c19;" id="setResetAllLabel">संपूर्ण ॲप डेटा रीसेट करा (फक्त Owner साठी)</strong>
+            <div style="font-size:12px; color:var(--text-muted);" id="setResetAllDesc">सर्व डेटा पुसून डीफॉल्ट स्थितीत आणा.</div>
+          </div>
+          <button type="button" class="btn-danger" id="setBtnResetAll" onclick="resetEntireApp()">🗑️ Reset App</button>
+        </div>
+
+        <div id="settingsFeedback" class="msg-box hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ALL MAIN NAVIGATION ICONS AT BOTTOM -->
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="Bottom Navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bottom-nav-btn active" id="bnavDashboard" onclick="switchView('dashboard')">
+        <span class="nav-icon">✅</span>
+        <span id="bnavLblTasks">Tasks</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" id="bnavTimetable" onclick="switchView('timetable')">
+        <span class="nav-icon">⏰</span>
+        <span id="bnavLblTimetable">Timetable</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" id="bnavOwnerAdmin" onclick="switchView('owner-admin')">
+        <span class="nav-icon">📊</span>
+        <span id="bnavLblData">Summary</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" id="bnavSettings" onclick="switchView('settings')">
+        <span class="nav-icon">⚙️</span>
+        <span id="bnavLblSettings">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'my_goals_hi_theme_color_v12';
+    const OWNER_NAME = 'Harshvardhan Ingole Patil';
+    const DEFAULT_RECOVERY_CODE = 'HARSH2026';
+
+    const DEFAULT_HI_SVG = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231c1917'/%3E%3Cstop offset='55%25' stop-color='%232e2926'/%3E%3Cstop offset='100%25' stop-color='%2348b5a3'/%3E%3C/linearGradient%3E%3ClinearGradient id='acc' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23d8f5ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='26' fill='url(%23bg)'/%3E%3Crect x='5' y='5' width='86' height='86' rx='22' fill='none' stroke='rgba(255,255,255,0.22)' stroke-width='2'/%3E%3Cpath d='M22 26 H33 V43 H49 V26 H60 V70 H49 V52 H33 V70 H22 Z' fill='url(%23acc)'/%3E%3Cpath d='M67 26 H78 V70 H67 Z' fill='%2348b5a3'/%3E%3Ccircle cx='72.5' cy='18' r='4.5' fill='%23f28482'/%3E%3C/svg%3E`;
+
+    const MONTHS = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const I18N = {
+      mr: {
+        topOwner: 'मालक: हर्षवर्धन इंगोले पाटील',
+        authTitle: 'My Goals',
+        authSub: 'नोटिफिकेशन, कस्टम रिंगटोन, कॅलेंडर व प्रोग्रेस सर्कलसह सुरक्षित गोल ट्रॅकर.',
+        tabOwner: 'Owner लॉगिन',
+        tabAdminReg: 'Admin नोंदणी',
+        tabAdminLogin: 'Admin लॉगिन',
+        lblOwnerName: 'मालक / Owner नाव',
+        lblOwnerPass: 'फिक्स Owner पासवर्ड',
+        btnOwnerSubmitFirst: 'फिक्स Owner पासवर्ड सेट व अनलॉक करा',
+        btnOwnerSubmitLogin: 'Owner म्हणून अनलॉक करा',
+        ownerFirstNotice: 'पहिल्यांदा वापर करताना तुमचा (Harshvardhan Ingole Patil) फिक्स पासवर्ड सेट करा.',
+        btnForgotOwner: 'फॉरगॉट पासवर्ड?',
+        lblRecoveryCode: 'रिकव्हरी कोड (डीफॉल्ट: HARSH2026)',
+        lblNewFixedPass: 'नवीन फिक्स Owner पासवर्ड',
+        btnResetOwnerPass: 'नवीन फिक्स पासवर्ड सेव्ह करा',
+        lblAdminRegName: 'Admin चे संपूर्ण नाव',
+        lblAdminRegPass: 'तुमचा स्वतःचा Admin पासवर्ड तयार करा',
+        btnAdminRegSubmit: 'Admin नोंदणी करा',
+        lblAdminLoginName: 'Admin नाव',
+        lblAdminLoginPass: 'तुमचा Admin पासवर्ड',
+        btnAdminLoginSubmit: 'Admin लॉगिन करा',
+        appBrandSub: 'मालक: हर्षवर्धन इंगोले पाटील',
+        btnLockApp: '🔒 लॉक करा',
+        bnavTasks: 'टास्क्स',
+        bnavTimetable: 'टाइम टेबल',
+        bnavData: 'समरी',
+        bnavSettings: 'सेटिंग्स',
+        weeklyChartTitle: 'आठवड्यानुसार प्रगती (WEEK 1–5)',
+        centerRingTitle: 'एकूण मासिक प्रगती',
+        top10Title: 'TOP 10 HABITS (टॉप १० सवयी)',
+        calendarCardTitle: '📅 कॅलेंडर (Calendar)',
+        dailyProgTitle: 'DAILY PROGRESS (१–३१ दिवस)',
+        gridSectionTitle: 'DAILY HABITS (१ ते ३१ हॉरीझॉन्टल बॉक्सेस)',
+        btnAddDailyHabit: '+ सवय जोडा',
+        weeklyTargetsTitle: 'WEEKLY TARGET CIRCLES (साप्ताहिक सर्कल्स)',
+        todayManualTitle: '✍️ आजची मॅन्युअल कामे',
+        btnAddManualTask: '+ जोडा',
+        addSlotTitle: '➕ टाइम टेबल स्लॉट व नोटिफिकेशन जोडा',
+        lblSlotTime: 'वेळ (24h HH:MM)',
+        lblSlotTask: 'काम / ध्येयाचे नाव',
+        lblSlotDays: 'पुनरावृत्ती दिवस',
+        btnSaveSlot: 'स्लॉट व अलार्म सेव्ह करा',
+        liveTimelineTitle: '⏱️ Live Timeline & Notifications',
+        ownerPanelTitle: 'Owner Control — Harshvardhan Ingole Patil',
+        ownerPanelDesc: 'येथे नोंदणीकृत Admins चे पूर्ण झालेले टास्क्स व टक्केवारी समरी (Percentage Summary) Owner ला दिसते.',
+        settingsTitle: '⚙️ सेटिंग्स',
+        setThemeColorLabel: '🎨 मनाप्रमाणे थीम कलर बदला (Change App Theme Color)',
+        setThemeColorDesc: 'तुमच्या आवडीचा रंग निवडा—ॲपचा मुख्य रंग, सर्कल्स व बटणे लगेच बदलतील.',
+        setBrandingLabel: '🖼️ Owner आयकॉन व ॲप लोगो स्वतः सेट करा (Owner Branding)',
+        setBrandingDesc: 'तुमचा स्वतःचा Owner आयकॉन आणि ॲप लोगो/इमेज येथे अपलोड करून थेट इम्प्लिमेंट करा.',
+        setOwnerIconSubTitle: '१. स्वतःचा Owner आयकॉन इमेज ठेवा',
+        setAppLogoSubTitle: '२. स्वतःचा ॲप लोगो / इमेज ठेवा',
+        setDeviceLabel: 'डिव्हाइस लेआउट / Mobile & Computer Option',
+        setDeviceDesc: 'मोबाईल किंवा लॅपटॉप/कम्प्युटर स्क्रीनप्रमाणे मांडणी निवडा.',
+        setLangLabel: 'भाषा / Language',
+        setLangDesc: 'मराठी किंवा English निवडा.',
+        setNotifLabel: 'वेळेनुसार नोटिफिकेशन / Scheduled Notifications',
+        setNotifDesc: 'ठरलेल्या वेळी मोबाईल किंवा लॅपटॉपवर नोटिफिकेशन मिळवा.',
+        setRingtoneLabel: 'अलार्म रिंगटोन सेट करा / Alarm Ringtone',
+        setRingtoneDesc: 'बिल्ट-इन रिंगटोन निवडा किंवा तुमची स्वतःची ऑडिओ फाइल अपलोड करा.',
+        setClearCompletedLabel: 'पूर्ण झालेली आजची कामे साफ करा',
+        setClearCompletedDesc: 'पूर्ण झालेली मॅन्युअल कामे हटवा.',
+        setBackupLabel: 'डेटा बॅकअप (JSON)',
+        setBackupDesc: 'तुमच्या खात्याचा डेटा बॅकअप फाइल डाउनलोड करा.',
+        setResetAllLabel: 'संपूर्ण ॲप डेटा रीसेट करा (फक्त Owner साठी)',
+        setResetAllDesc: 'सर्व डेटा पुसून डीफॉल्ट स्थितीत आणा.'
+      },
+      en: {
+        topOwner: 'मालक / Owner: Harshvardhan Ingole Patil',
+        authTitle: 'My Goals',
+        authSub: 'Notifications, custom ringtone, calendar & progress circles tracker.',
+        tabOwner: 'Owner Login',
+        tabAdminReg: 'Admin Register',
+        tabAdminLogin: 'Admin Login',
+        lblOwnerName: 'मालक / Owner Name',
+        lblOwnerPass: 'Fixed Owner Password',
+        btnOwnerSubmitFirst: 'Set & Save Fixed Owner Password',
+        btnOwnerSubmitLogin: 'Unlock as Owner',
+        ownerFirstNotice: 'First-time setup: Set your fixed password as Harshvardhan Ingole Patil.',
+        btnForgotOwner: 'Forgot Password?',
+        lblRecoveryCode: 'Recovery Code (Default: HARSH2026)',
+        lblNewFixedPass: 'New Fixed Owner Password',
+        btnResetOwnerPass: 'Save New Fixed Password',
+        lblAdminRegName: 'Admin Full Name',
+        lblAdminRegPass: 'Create Your Own Admin Password',
+        btnAdminRegSubmit: 'Register Admin',
+        lblAdminLoginName: 'Admin Name',
+        lblAdminLoginPass: 'Your Admin Password',
+        btnAdminLoginSubmit: 'Login as Admin',
+        appBrandSub: 'मालक / Owner: Harshvardhan Ingole Patil',
+        btnLockApp: '🔒 Lock App',
+        bnavTasks: 'Tasks',
+        bnavTimetable: 'Timetable',
+        bnavData: 'Summary',
+        bnavSettings: 'Settings',
+        weeklyChartTitle: 'WEEKLY COMPLETION (WEEK 1–5)',
+        centerRingTitle: 'MONTHLY PROGRESS',
+        top10Title: 'TOP 10 HABITS',
+        calendarCardTitle: '📅 Calendar',
+        dailyProgTitle: 'DAILY PROGRESS (1–31)',
+        gridSectionTitle: 'DAILY HABITS (1–31 HORIZONTAL BOXES)',
+        btnAddDailyHabit: '+ Add Habit',
+        weeklyTargetsTitle: 'WEEKLY TARGET CIRCLES',
+        todayManualTitle: '✍️ Today’s Manual Tasks',
+        btnAddManualTask: '+ Add',
+        addSlotTitle: '➕ Add Timetable Slot & Notification',
+        lblSlotTime: 'Time (24h HH:MM)',
+        lblSlotTask: 'Task / Goal Name',
+        lblSlotDays: 'Repeat Days',
+        btnSaveSlot: 'Save Slot & Alarm',
+        liveTimelineTitle: '⏱️ Live Timeline & Notifications',
+        ownerPanelTitle: 'Owner Control — Harshvardhan Ingole Patil',
+        ownerPanelDesc: 'View completed tasks and percentage summaries of registered Admins.',
+        settingsTitle: '⚙️ Settings',
+        setThemeColorLabel: '🎨 Change App Theme Color',
+        setThemeColorDesc: 'Pick any preset or custom color to update the app theme immediately.',
+        setBrandingLabel: '🖼️ Set Your Own Owner Icon & App Logo (Owner Branding)',
+        setBrandingDesc: 'Upload and implement your own custom Owner icon and app logo/image directly.',
+        setOwnerIconSubTitle: '1. Set Custom Owner Icon Image',
+        setAppLogoSubTitle: '2. Set Custom App Logo / Image',
+        setDeviceLabel: 'Device Layout / Mobile & Computer Option',
+        setDeviceDesc: 'Switch between Mobile or Laptop/Computer screen layout.',
+        setLangLabel: 'Language / भाषा',
+        setLangDesc: 'Switch between Marathi and English.',
+        setNotifLabel: 'Scheduled Notifications',
+        setNotifDesc: 'Receive time-based notifications on Mobile or Laptop.',
+        setRingtoneLabel: 'Alarm Ringtone',
+        setRingtoneDesc: 'Choose a built-in tone or upload your own audio file.',
+        setClearCompletedLabel: 'Clear Completed Manual Tasks',
+        setClearCompletedDesc: 'Remove finished manual tasks in current workspace.',
+        setBackupLabel: 'Data Backup (JSON)',
+        setBackupDesc: 'Download backup file for your own workspace data.',
+        setResetAllLabel: 'Reset Entire App Data (Owner Only)',
+        setResetAllDesc: 'Wipe all saved data and restore defaults.'
+      }
+    };
+
+    function getWeekPalette(primaryHex) {
+      return [
+        { week: 1, label: 'Week 1', color: primaryHex, soft: hexToRgba(primaryHex, 0.15), days: [1,2,3,4,5,6,7] },
+        { week: 2, label: 'Week 2', color: '#f28482', soft: '#fde8e8', days: [8,9,10,11,12,13,14] },
+        { week: 3, label: 'Week 3', color: '#4ea8de', soft: '#e5f3fc', days: [15,16,17,18,19,20,21] },
+        { week: 4, label: 'Week 4', color: '#9b7ede', soft: '#f1ecfc', days: [22,23,24,25,26,27,28] },
+        { week: 5, label: 'Week 5', color: '#f4a261', soft: '#fff1e5', days: [29,30,31] }
+      ];
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || '#48b5a3').replace('#', '');
+      const full = clean.length === 3
+        ? clean.split('').map(c => c + c).join('')
+        : clean.padEnd(6, '0').slice(0, 6);
+      const r = parseInt(full.slice(0, 2), 16) || 72;
+      const g = parseInt(full.slice(2, 4), 16) || 181;
+      const b = parseInt(full.slice(4, 6), 16) || 163;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function darkenHex(hex, factor = 0.62) {
+      const clean = (hex || '#48b5a3').replace('#', '');
+      const full = clean.length === 3
+        ? clean.split('').map(c => c + c).join('')
+        : clean.padEnd(6, '0').slice(0, 6);
+      const r = Math.max(0, Math.min(255, Math.round((parseInt(full.slice(0, 2), 16) || 72) * factor)));
+      const g = Math.max(0, Math.min(255, Math.round((parseInt(full.slice(2, 4), 16) || 181) * factor)));
+      const b = Math.max(0, Math.min(255, Math.round((parseInt(full.slice(4, 6), 16) || 163) * factor)));
+      return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+    }
+
+    function applyThemeColor(hex, shouldSave = true) {
+      const normalized = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex.toLowerCase() : '#48b5a3';
+      state.themeColor = normalized;
+      if (shouldSave) saveState();
+
+      const root = document.documentElement;
+      root.style.setProperty('--theme-primary', normalized);
+      root.style.setProperty('--theme-primary-soft', hexToRgba(normalized, 0.16));
+      root.style.setProperty('--theme-primary-dark', darkenHex(normalized, 0.55));
+
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', normalized);
+
+      const picker = document.getElementById('customThemeColorInput');
+      if (picker) picker.value = normalized;
+
+      const hexLbl = document.getElementById('activeHexLabel');
+      if (hexLbl) hexLbl.textContent = normalized.toUpperCase();
+
+      document.querySelectorAll('#themeSwatchesRow .swatch-btn').forEach(btn => {
+        btn.classList.toggle('active', (btn.dataset.color || '').toLowerCase() === normalized);
+      });
+
+      if (state.session && state.session.unlocked) {
+        renderHeyMorningDashboard();
+        renderCalendar();
+        renderTimetable();
+      }
+    }
+
+    function createDefaultWorkspaceData(defaultMonth = null) {
+      const now = new Date();
+      const currentMonthName = defaultMonth || MONTHS[now.getMonth()];
+      const sampleHabits = [
+        { id: 'h1', name: 'Morning Study & Coding Practice', category: 'Study' },
+        { id: 'h2', name: 'Exercise / Morning Walk 30 Mins', category: 'Health' },
+        { id: 'h3', name: 'Read 15 Pages Technical or Self-Growth Book', category: 'Growth' },
+        { id: 'h4', name: 'Drink 3L Water Daily', category: 'Health' },
+        { id: 'h5', name: 'Practice English Grammar & Spoken Fluency', category: 'Skill' },
+        { id: 'h6', name: 'Revise Daily Lecture Notes & Algorithms', category: 'Study' }
+      ];
+      const checks = {};
+      const todayNum = now.getDate();
+      sampleHabits.forEach((h, idx) => {
+        for (let d = 1; d <= todayNum; d++) {
+          if ((d + idx) % 2 === 0 || d <= 5) {
+            checks[`${h.id}_d${d}`] = true;
+          }
+        }
+      });
+
+      const byMonth = {};
+      MONTHS.forEach((m) => {
+        byMonth[m] = {
+          habits: JSON.parse(JSON.stringify(sampleHabits)),
+          checks: m === currentMonthName ? checks : {}
+        };
+      });
+
+      return {
+        activeMonth: currentMonthName,
+        selectedDay: todayNum,
+        byMonth,
+        manualTasks: [
+          { id: 'mt1', text: 'Complete lab / assignment notes', priority: 'high', done: false },
+          { id: 'mt2', text: 'Review weekly habit progress', priority: 'med', done: false }
+        ],
+        timetable: [
+          { id: 'tt1', time: '06:30', task: 'Wake up & Hydrate', days: 'Daily', enabled: true },
+          { id: 'tt2', time: '07:30', task: 'Deep Focus Study / Coding', days: 'Daily', enabled: true },
+          { id: 'tt3', time: '19:00', task: 'Evening Walk & Reflection', days: 'Daily', enabled: true }
+        ]
+      };
+    }
+
+    function createInitialState() {
+      const now = new Date();
+      return {
+        lang: 'mr',
+        deviceMode: 'auto',
+        themeColor: '#48b5a3',
+        soundEnabled: true,
+        ringtoneType: 'chime',
+        customRingtoneDataUrl: null,
+        customRingtoneName: '',
+        customOwnerIconUrl: null,
+        customOwnerIconName: '',
+        customAppLogoUrl: null,
+        customAppLogoName: '',
+        owner: {
+          name: OWNER_NAME,
+          passwordHash: null,
+          recoveryCode: DEFAULT_RECOVERY_CODE
+        },
+        admins: [],
+        session: {
+          unlocked: false,
+          role: null,
+          adminName: null
+        },
+        workspaces: {
+          owner: createDefaultWorkspaceData(MONTHS[now.getMonth()]),
+          admins: {}
+        },
+        lastAlarmMinuteKey: ''
+      };
+    }
+
+    let state = loadState();
+    let activeWeekFilter = 'all';
+    let currentView = 'dashboard';
+    let audioCtx = null;
+    let customAudioPlayer = null;
+
+    function hashPassword(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(createInitialState(), parsed);
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        showSettingsFeedback(
+          state.lang === 'mr'
+            ? 'इमेज फाइल खूप मोठी आहे; कृपया लहान इमेज निवडा.'
+            : 'Image file is too large for browser storage; pick a smaller image.',
+          true
+        );
+        return false;
+      }
+    }
+
+    function renderCustomBranding() {
+      const ownerIconMarkup = state.customOwnerIconUrl
+        ? `<img src="${state.customOwnerIconUrl}" alt="Owner Icon" class="owner-tiny-icon" />`
+        : `<span class="owner-tiny-icon" aria-hidden="true">👑</span>`;
+
+      document.querySelectorAll('[data-slot="owner-icon"]').forEach(el => {
+        el.innerHTML = ownerIconMarkup;
+      });
+
+      const appLogoMarkup = state.customAppLogoUrl
+        ? `<img src="${state.customAppLogoUrl}" alt="Custom App Logo" class="custom-app-logo-img" />`
+        : `<span class="hi-app-icon" aria-hidden="true"><span class="hi-letter-h">H</span><span class="hi-letter-i">I</span></span>`;
+
+      document.querySelectorAll('[data-slot="app-logo"]').forEach(el => {
+        el.innerHTML = appLogoMarkup;
+      });
+
+      const favEl = document.getElementById('appFavicon');
+      const appleEl = document.getElementById('appAppleIcon');
+      const targetHref = state.customAppLogoUrl || DEFAULT_HI_SVG;
+      if (favEl) favEl.href = targetHref;
+      if (appleEl) appleEl.href = targetHref;
+
+      const ownerStatus = document.getElementById('ownerIconStatusText');
+      if (ownerStatus) {
+        ownerStatus.textContent = state.customOwnerIconUrl
+          ? (state.customOwnerIconName || 'Custom Icon')
+          : (state.lang === 'mr' ? 'डीफॉल्ट आयकॉन' : 'Default Icon');
+      }
+
+      const logoStatus = document.getElementById('appLogoStatusText');
+      if (logoStatus) {
+        logoStatus.textContent = state.customAppLogoUrl
+          ? (state.customAppLogoName || 'Custom Logo')
+          : (state.lang === 'mr' ? 'HI डिझायनिंग लोगो' : 'HI Designed Logo');
+      }
+    }
+
+    function readImageFileAsDataUrl(file, callback) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showSettingsFeedback(
+          state.lang === 'mr' ? 'कृपया वैध इमेज फाइल निवडा.' : 'Please select a valid image file.',
+          true
+        );
+        return;
+      }
+      if (file.size > 1.5 * 1024 * 1024) {
+        showSettingsFeedback(
+          state.lang === 'mr' ? 'कृपया १.५ MB पेक्षा लहान इमेज निवडा.' : 'Please select an image smaller than 1.5 MB.',
+          true
+        );
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => callback(reader.result, file.name);
+      reader.readAsDataURL(file);
+    }
+
+    function handleOwnerIconUpload(e) {
+      if (state.session.role !== 'owner') return;
+      const file = e.target.files && e.target.files[0];
+      readImageFileAsDataUrl(file, (dataUrl, fileName) => {
+        state.customOwnerIconUrl = dataUrl;
+        state.customOwnerIconName = fileName;
+        if (saveState()) {
+          renderCustomBranding();
+          showSettingsFeedback(
+            state.lang === 'mr'
+              ? `नवीन Owner आयकॉन इम्प्लिमेंट झाला: ${fileName}`
+              : `Custom Owner icon implemented: ${fileName}`
+          );
+        }
+      });
+    }
+
+    function resetOwnerIconToDefault() {
+      if (state.session.role !== 'owner') return;
+      state.customOwnerIconUrl = null;
+      state.customOwnerIconName = '';
+      const inp = document.getElementById('ownerCustomIconInput');
+      if (inp) inp.value = '';
+      saveState();
+      renderCustomBranding();
+      showSettingsFeedback(
+        state.lang === 'mr' ? 'Owner आयकॉन डीफॉल्टवर सेट केला.' : 'Owner icon reset to default.'
+      );
+    }
+
+    function handleAppLogoUpload(e) {
+      if (state.session.role !== 'owner') return;
+      const file = e.target.files && e.target.files[0];
+      readImageFileAsDataUrl(file, (dataUrl, fileName) => {
+        state.customAppLogoUrl = dataUrl;
+        state.customAppLogoName = fileName;
+        if (saveState()) {
+          renderCustomBranding();
+          showSettingsFeedback(
+            state.lang === 'mr'
+              ? `नवीन ॲप लोगो व Favicon इम्प्लिमेंट झाला: ${fileName}`
+              : `Custom app logo & favicon implemented: ${fileName}`
+          );
+        }
+      });
+    }
+
+    function resetAppLogoToDefault() {
+      if (state.session.role !== 'owner') return;
+      state.customAppLogoUrl = null;
+      state.customAppLogoName = '';
+      const inp = document.getElementById('appCustomLogoInput');
+      if (inp) inp.value = '';
+      saveState();
+      renderCustomBranding();
+      showSettingsFeedback(
+        state.lang === 'mr' ? 'ॲप लोगो पुन्हा HI डिझायनिंग लोगोवर सेट केला.' : 'App logo reset to HI designed logo.'
+      );
+    }
+
+    function applyDeviceMode() {
+      const mode = state.deviceMode || 'auto';
+      document.body.classList.toggle('force-mobile', mode === 'mobile');
+      document.body.classList.toggle('force-laptop', mode === 'laptop');
+
+      const setActive = (id, cond) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', cond);
+      };
+
+      setActive('btnDevAuto', mode === 'auto');
+      setActive('btnDevMobile', mode === 'mobile');
+      setActive('btnDevLaptop', mode === 'laptop');
+      setActive('setDevAuto', mode === 'auto');
+      setActive('setDevMobile', mode === 'mobile');
+      setActive('setDevLaptop', mode === 'laptop');
+    }
+
+    function setDeviceMode(mode) {
+      state.deviceMode = mode;
+      saveState();
+      applyDeviceMode();
+    }
+
+    function getFormattedCurrentDate() {
+      const now = new Date();
+      const locale = state.lang === 'mr' ? 'mr-IN' : 'en-IN';
+      const dateStr = now.toLocaleDateString(locale, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      const timeStr = now.toLocaleTimeString(locale, {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      return `${dateStr} • ${timeStr}`;
+    }
+
+    function renderCurrentDateLabels() {
+      const label = getFormattedCurrentDate();
+      const topEl = document.getElementById('topCurrentDateText');
+      const hdrEl = document.getElementById('headerLiveDateBadge');
+      if (topEl) topEl.textContent = label;
+      if (hdrEl) hdrEl.textContent = `📅 ${label}`;
+    }
+
+    function getActiveWorkspace() {
+      if (state.session.role === 'owner') {
+        if (!state.workspaces.owner.byMonth) {
+          state.workspaces.owner = createDefaultWorkspaceData();
+        }
+        return state.workspaces.owner;
+      }
+      const key = state.session.adminName || 'default_admin';
+      if (!state.workspaces.admins[key]) {
+        state.workspaces.admins[key] = createDefaultWorkspaceData();
+      }
+      return state.workspaces.admins[key];
+    }
+
+    function getCurrentMonthData(ws) {
+      const month = ws.activeMonth || MONTHS[new Date().getMonth()];
+      if (!ws.byMonth) ws.byMonth = {};
+      if (!ws.byMonth[month]) {
+        ws.byMonth[month] = { habits: [], checks: {} };
+      }
+      return ws.byMonth[month];
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      saveState();
+      applyLanguage();
+      renderCurrentDateLabels();
+      if (state.session.unlocked) renderAll();
+    }
+
+    function applyLanguage() {
+      const t = I18N[state.lang] || I18N.mr;
+      document.documentElement.lang = state.lang;
+      document.getElementById('btnLangMr').classList.toggle('active', state.lang === 'mr');
+      document.getElementById('btnLangEn').classList.toggle('active', state.lang === 'en');
+      document.getElementById('setBtnMr').classList.toggle('active', state.lang === 'mr');
+      document.getElementById('setBtnEn').classList.toggle('active', state.lang === 'en');
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val) el.textContent = val;
+      };
+
+      setText('topOwnerText', t.topOwner);
+      setText('authTitle', t.authTitle);
+      setText('authSub', t.authSub);
+      setText('tabOwnerLogin', t.tabOwner);
+      setText('tabAdminReg', t.tabAdminReg);
+      setText('tabAdminLogin', t.tabAdminLogin);
+      setText('lblOwnerPass', t.lblOwnerPass);
+      setText('ownerSetupNotice', t.ownerFirstNotice);
+      setText('btnForgotOwner', t.btnForgotOwner);
+      setText('lblRecoveryCode', t.lblRecoveryCode);
+      setText('lblNewFixedPass', t.lblNewFixedPass);
+      setText('btnResetOwnerPass', t.btnResetOwnerPass);
+      setText('lblAdminRegName', t.lblAdminRegName);
+      setText('lblAdminRegPass', t.lblAdminRegPass);
+      setText('btnAdminRegSubmit', t.btnAdminRegSubmit);
+      setText('lblAdminLoginName', t.lblAdminLoginName);
+      setText('lblAdminLoginPass', t.lblAdminLoginPass);
+      setText('btnAdminLoginSubmit', t.btnAdminLoginSubmit);
+      setText('appBrandSub', t.appBrandSub);
+      setText('btnLockApp', t.btnLockApp);
+      setText('bnavLblTasks', t.bnavTasks);
+      setText('bnavLblTimetable', t.bnavTimetable);
+      setText('bnavLblData', t.bnavData);
+      setText('bnavLblSettings', t.bnavSettings);
+      setText('weeklyChartTitle', t.weeklyChartTitle);
+      setText('centerRingTitle', t.centerRingTitle);
+      setText('top10Title', t.top10Title);
+      setText('calendarCardTitle', t.calendarCardTitle);
+      setText('dailyProgTitle', t.dailyProgTitle);
+      setText('gridSectionTitle', t.gridSectionTitle);
+      setText('btnAddDailyHabit', t.btnAddDailyHabit);
+      setText('weeklyTargetsTitle', t.weeklyTargetsTitle);
+      setText('todayManualTitle', t.todayManualTitle);
+      setText('btnAddManualTask', t.btnAddManualTask);
+      setText('addSlotTitle', t.addSlotTitle);
+      setText('lblSlotTime', t.lblSlotTime);
+      setText('lblSlotTask', t.lblSlotTask);
+      setText('lblSlotDays', t.lblSlotDays);
+      setText('btnSaveSlot', t.btnSaveSlot);
+      setText('liveTimelineTitle', t.liveTimelineTitle);
+      setText('ownerPanelTitle', t.ownerPanelTitle);
+      setText('ownerPanelDesc', t.ownerPanelDesc);
+      setText('settingsTitle', t.settingsTitle);
+      setText('setThemeColorLabel', t.setThemeColorLabel);
+      setText('setThemeColorDesc', t.setThemeColorDesc);
+      setText('setBrandingLabel', t.setBrandingLabel);
+      setText('setBrandingDesc', t.setBrandingDesc);
+      setText('setOwnerIconSubTitle', t.setOwnerIconSubTitle);
+      setText('setAppLogoSubTitle', t.setAppLogoSubTitle);
+      setText('setDeviceLabel', t.setDeviceLabel);
+      setText('setDeviceDesc', t.setDeviceDesc);
+      setText('setLangLabel', t.setLangLabel);
+      setText('setLangDesc', t.setLangDesc);
+      setText('setNotifLabel', t.setNotifLabel);
+      setText('setNotifDesc', t.setNotifDesc);
+      setText('setRingtoneLabel', t.setRingtoneLabel);
+      setText('setRingtoneDesc', t.setRingtoneDesc);
+      setText('setClearCompletedLabel', t.setClearCompletedLabel);
+      setText('setClearCompletedDesc', t.setClearCompletedDesc);
+      setText('setBackupLabel', t.setBackupLabel);
+      setText('setBackupDesc', t.setBackupDesc);
+      setText('setResetAllLabel', t.setResetAllLabel);
+      setText('setResetAllDesc', t.setResetAllDesc);
+
+      const hasOwnerPass = Boolean(state.owner.passwordHash);
+      setText('btnOwnerSubmit', hasOwnerPass ? t.btnOwnerSubmitLogin : t.btnOwnerSubmitFirst);
+      document.getElementById('ownerSetupNotice').classList.toggle('hidden', hasOwnerPass);
+
+      const soundLabel = state.soundEnabled ? '🔔 Sound: ON' : '🔕 Sound: OFF';
+      setText('btnSoundToggle', soundLabel);
+      setText('setBtnSound', soundLabel);
+
+      const ringSel = document.getElementById('ringtoneSelect');
+      if (ringSel) ringSel.value = state.ringtoneType || 'chime';
+
+      renderCustomBranding();
+    }
+
+    function showAuthMessage(msg, isError) {
+      const box = document.getElementById('authMessage');
+      box.textContent = msg;
+      box.className = 'msg-box ' + (isError ? 'msg-err' : 'msg-ok');
+      box.classList.remove('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('tabOwnerLogin').classList.toggle('active', tab === 'owner');
+      document.getElementById('tabAdminReg').classList.toggle('active', tab === 'admin-reg');
+      document.getElementById('tabAdminLogin').classList.toggle('active', tab === 'admin-login');
+
+      document.getElementById('panelOwnerAuth').classList.toggle('hidden', tab !== 'owner');
+      document.getElementById('panelAdminReg').classList.toggle('hidden', tab !== 'admin-reg');
+      document.getElementById('panelAdminLogin').classList.toggle('hidden', tab !== 'admin-login');
+      document.getElementById('authMessage').classList.add('hidden');
+    }
+
+    function toggleForgotBox() {
+      document.getElementById('forgotBox').classList.toggle('hidden');
+    }
+
+    function handleOwnerAuth(e) {
+      e.preventDefault();
+      const pass = document.getElementById('ownerPassInput').value.trim();
+      if (!pass) return;
+      const h = hashPassword(pass);
+
+      if (!state.owner.passwordHash) {
+        state.owner.passwordHash = h;
+        state.session = { unlocked: true, role: 'owner', adminName: null };
+        saveState();
+        enterApp();
+        return;
+      }
+
+      if (h === state.owner.passwordHash) {
+        state.session = { unlocked: true, role: 'owner', adminName: null };
+        saveState();
+        enterApp();
+      } else {
+        showAuthMessage(
+          state.lang === 'mr' ? 'चुकीचा Owner पासवर्ड! पुन्हा प्रयत्न करा.' : 'Incorrect Owner password!',
+          true
+        );
+      }
+    }
+
+    function resetOwnerPassword() {
+      const code = document.getElementById('recoveryCodeInput').value.trim();
+      const newPass = document.getElementById('newOwnerPassInput').value.trim();
+      const validCode = state.owner.recoveryCode || DEFAULT_RECOVERY_CODE;
+      if (code !== validCode) {
+        showAuthMessage(
+          state.lang === 'mr' ? 'रिकव्हरी कोड चुकीचा आहे.' : 'Invalid recovery code.',
+          true
+        );
+        return;
+      }
+      if (newPass.length < 4) {
+        showAuthMessage(
+          state.lang === 'mr' ? 'पासवर्ड किमान ४ अक्षरांचा असावा.' : 'Password must be at least 4 characters.',
+          true
+        );
+        return;
+      }
+      state.owner.passwordHash = hashPassword(newPass);
+      saveState();
+      showAuthMessage(
+        state.lang === 'mr' ? 'नवीन फिक्स Owner पासवर्ड सेव्ह झाला!' : 'New fixed Owner password saved!',
+        false
+      );
+    }
+
+    function handleAdminRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('adminRegName').value.trim();
+      const pass = document.getElementById('adminRegPass').value.trim();
+      if (!name || !pass) return;
+
+      const existingIdx = state.admins.findIndex(a => a.name.toLowerCase() === name.toLowerCase());
+      const canonicalName = existingIdx >= 0 ? state.admins[existingIdx].name : name;
+      const record = {
+        name: canonicalName,
+        passwordPlain: pass,
+        passwordHash: hashPassword(pass),
+        registeredAt: new Date().toLocaleString()
+      };
+
+      if (existingIdx >= 0) {
+        state.admins[existingIdx] = record;
+      } else {
+        state.admins.push(record);
+      }
+
+      if (!state.workspaces.admins[canonicalName]) {
+        state.workspaces.admins[canonicalName] = createDefaultWorkspaceData();
+      }
+
+      state.session = { unlocked: true, role: 'admin', adminName: canonicalName };
+      saveState();
+      enterApp();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('adminLoginName').value.trim();
+      const pass = document.getElementById('adminLoginPass').value.trim();
+      const found = state.admins.find(
+        a => a.name.toLowerCase() === name.toLowerCase() && a.passwordHash === hashPassword(pass)
+      );
+      if (!found) {
+        showAuthMessage(
+          state.lang === 'mr' ? 'Admin नाव किंवा पासवर्ड चुकीचा आहे.' : 'Invalid Admin name or password.',
+          true
+        );
+        return;
+      }
+      state.session = { unlocked: true, role: 'admin', adminName: found.name };
+      saveState();
+      enterApp();
+    }
+
+    function lockApp() {
+      state.session.unlocked = false;
+      saveState();
+      document.getElementById('appSection').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+      document.getElementById('authSection').classList.remove('hidden');
+      document.getElementById('ownerPassInput').value = '';
+      applyLanguage();
+    }
+
+    function enterApp() {
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('appSection').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      applyThemeColor(state.themeColor || '#48b5a3', false);
+      applyDeviceMode();
+      applyLanguage();
+      renderCurrentDateLabels();
+      switchView(currentView || 'dashboard');
+      renderAll();
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('viewDashboard').classList.toggle('hidden', view !== 'dashboard');
+      document.getElementById('viewTimetable').classList.toggle('hidden', view !== 'timetable');
+      document.getElementById('viewOwnerAdmin').classList.toggle('hidden', view !== 'owner-admin');
+      document.getElementById('viewSettings').classList.toggle('hidden', view !== 'settings');
+
+      document.getElementById('bnavDashboard').classList.toggle('active', view === 'dashboard');
+      document.getElementById('bnavTimetable').classList.toggle('active', view === 'timetable');
+      document.getElementById('bnavOwnerAdmin').classList.toggle('active', view === 'owner-admin');
+      document.getElementById('bnavSettings').classList.toggle('active', view === 'settings');
+
+      if (view === 'owner-admin') renderOwnerAdminPanel();
+    }
+
+    function changeActiveMonth(monthName) {
+      const ws = getActiveWorkspace();
+      ws.activeMonth = monthName;
+      saveState();
+      renderAll();
+    }
+
+    function stepMonth(delta) {
+      const ws = getActiveWorkspace();
+      const idx = MONTHS.indexOf(ws.activeMonth || MONTHS[new Date().getMonth()]);
+      const nextIdx = (idx + delta + 12) % 12;
+      changeActiveMonth(MONTHS[nextIdx]);
+    }
+
+    function selectCalendarDay(day) {
+      const ws = getActiveWorkspace();
+      ws.selectedDay = day;
+      saveState();
+      renderCalendar();
+    }
+
+    function addDailyHabit(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('newHabitName');
+      const catEl = document.getElementById('newHabitCategory');
+      const name = nameEl.value.trim();
+      const category = catEl.value.trim() || 'General';
+      if (!name) return;
+
+      const ws = getActiveWorkspace();
+      const mData = getCurrentMonthData(ws);
+      mData.habits.push({
+        id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        category
+      });
+      nameEl.value = '';
+      catEl.value = '';
+      saveState();
+      renderAll();
+    }
+
+    function editDailyHabit(habitId) {
+      const ws = getActiveWorkspace();
+      const mData = getCurrentMonthData(ws);
+      const h = mData.habits.find(item => item.id === habitId);
+      if (!h) return;
+      const updated = prompt(state.lang === 'mr' ? 'नवीन नाव लिहा:' : 'Edit habit name:', h.name);
+      if (updated && updated.trim()) {
+        h.name = updated.trim();
+        saveState();
+        renderAll();
+      }
+    }
+
+    function deleteDailyHabit(habitId) {
+      const ws = getActiveWorkspace();
+      const mData = getCurrentMonthData(ws);
+      mData.habits = mData.habits.filter(item => item.id !== habitId);
+      Object.keys(mData.checks).forEach(k => {
+        if (k.startsWith(habitId + '_')) delete mData.checks[k];
+      });
+      saveState();
+      renderAll();
+    }
+
+    function toggleHabitDay(habitId, day) {
+      const ws = getActiveWorkspace();
+      const mData = getCurrentMonthData(ws);
+      const key = `${habitId}_d${day}`;
+      mData.checks[key] = !mData.checks[key];
+      saveState();
+      renderAll();
+    }
+
+    function addManualTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('manualTaskInput');
+      const prio = document.getElementById('manualTaskPriority').value;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const ws = getActiveWorkspace();
+      ws.manualTasks.unshift({
+        id: 'mt_' + Date.now(),
+        text,
+        priority: prio,
+        done: false
+      });
+      input.value = '';
+      saveState();
+      renderManualTasks();
+    }
+
+    function toggleManualTask(id) {
+      const ws = getActiveWorkspace();
+      const t = ws.manualTasks.find(item => item.id === id);
+      if (t) {
+        t.done = !t.done;
+        saveState();
+        renderManualTasks();
+      }
+    }
+
+    function deleteManualTask(id) {
+      const ws = getActiveWorkspace();
+      ws.manualTasks = ws.manualTasks.filter(item => item.id !== id);
+      saveState();
+      renderManualTasks();
+    }
+
+    function clearCompletedManualTasks() {
+      const ws = getActiveWorkspace();
+      ws.manualTasks = ws.manualTasks.filter(item => !item.done);
+      saveState();
+      renderManualTasks();
+      showSettingsFeedback(state.lang === 'mr' ? 'पूर्ण झालेली कामे साफ केली.' : 'Cleared completed tasks.');
+    }
+
+    function addTimetableSlot(e) {
+      e.preventDefault();
+      const time = document.getElementById('slotTimeInput').value;
+      const task = document.getElementById('slotTaskInput').value.trim();
+      const days = document.getElementById('slotDaysInput').value;
+      if (!time || !task) return;
+
+      const ws = getActiveWorkspace();
+      ws.timetable.push({
+        id: 'tt_' + Date.now(),
+        time,
+        task,
+        days,
+        enabled: true
+      });
+      ws.timetable.sort((a, b) => a.time.localeCompare(b.time));
+      document.getElementById('slotTaskInput').value = '';
+      saveState();
+      renderTimetable();
+    }
+
+    function toggleTimetableSlot(id) {
+      const ws = getActiveWorkspace();
+      const slot = ws.timetable.find(s => s.id === id);
+      if (slot) {
+        slot.enabled = !slot.enabled;
+        saveState();
+        renderTimetable();
+      }
+    }
+
+    function deleteTimetableSlot(id) {
+      const ws = getActiveWorkspace();
+      ws.timetable = ws.timetable.filter(s => s.id !== id);
+      saveState();
+      renderTimetable();
+    }
+
+    function getWeekPaletteForCurrentTheme() {
+      return getWeekPalette(state.themeColor || '#48b5a3');
+    }
+
+    function getWeekInfoForDay(day) {
+      const palette = getWeekPaletteForCurrentTheme();
+      return palette.find(w => w.days.includes(day)) || palette[0];
+    }
+
+    function computeStats(mData) {
+      const habits = mData.habits || [];
+      const totalSlots = habits.length * 31;
+      let doneSlots = 0;
+
+      habits.forEach(h => {
+        for (let d = 1; d <= 31; d++) {
+          if (mData.checks[`${h.id}_d${d}`]) doneSlots++;
+        }
+      });
+
+      const overallPct = totalSlots > 0 ? Math.round((doneSlots / totalSlots) * 100) : 0;
+      const palette = getWeekPaletteForCurrentTheme();
+
+      const weekStats = palette.map(w => {
+        const possible = habits.length * w.days.length;
+        let done = 0;
+        habits.forEach(h => {
+          w.days.forEach(d => {
+            if (mData.checks[`${h.id}_d${d}`]) done++;
+          });
+        });
+        const pct = possible > 0 ? Math.round((done / possible) * 100) : 0;
+        return { ...w, done, possible, pct };
+      });
+
+      const habitStats = habits.map(h => {
+        let done = 0;
+        for (let d = 1; d <= 31; d++) {
+          if (mData.checks[`${h.id}_d${d}`]) done++;
+        }
+        const pct = Math.round((done / 31) * 100);
+        return { ...h, done, pct };
+      }).sort((a, b) => b.pct - a.pct);
+
+      const dayStats = [];
+      for (let d = 1; d <= 31; d++) {
+        let done = 0;
+        habits.forEach(h => {
+          if (mData.checks[`${h.id}_d${d}`]) done++;
+        });
+        const pct = habits.length > 0 ? Math.round((done / habits.length) * 100) : 0;
+        dayStats.push({ day: d, done, total: habits.length, pct, week: getWeekInfoForDay(d) });
+      }
+
+      return { totalSlots, doneSlots, overallPct, weekStats, habitStats, dayStats };
+    }
+
+    function renderHeaderBadges() {
+      const ws = getActiveWorkspace();
+      const month = ws.activeMonth || MONTHS[new Date().getMonth()];
+      document.getElementById('monthSelector').value = month;
+
+      const isOwner = state.session.role === 'owner';
+      const roleLabel = isOwner
+        ? 'Role: Owner'
+        : `Role: Admin (${state.session.adminName})`;
+      const spaceLabel = isOwner
+        ? 'Workspace: Owner'
+        : `Workspace: ${state.session.adminName}`;
+
+      document.getElementById('activeRoleBadge').textContent = roleLabel;
+      document.getElementById('activeWorkspaceBadge').textContent = spaceLabel;
+      document.getElementById('btnQuickBackup').textContent = isOwner ? '⬇️ Full Backup' : '⬇️ My Backup';
+      document.getElementById('setBtnBackup').textContent = isOwner ? '⬇️ Download Full JSON' : '⬇️ Download My JSON';
+    }
+
+    function renderCalendar() {
+      const ws = getActiveWorkspace();
+      const mData = getCurrentMonthData(ws);
+      const stats = computeStats(mData);
+      const now = new Date();
+      const year = now.getFullYear();
+      const monthName = ws.activeMonth || MONTHS[now.getMonth()];
+      const monthIndex = MONTHS.indexOf(monthName);
+
+      document.getElementById('calMonthYearLabel').textContent = `${monthName} ${year}`;
+
+      const dayNames = state.lang === 'mr'
+        ? ['सोम', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि']
+        : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      document.getElementById('calWeekdaysRow').innerHTML = dayNames.map(d => `<div>${d}</div>`).join('');
+
+      const firstDayJS = new Date(year, monthIndex, 1).getDay();
+      const startOffset = (firstDayJS + 6) % 7;
+      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+      const isCurrentRealMonth = now.getFullYear() === year && now.getMonth() === monthIndex;
+      const todayDate = isCurrentRealMonth ? now.getDate() : -1;
+      const selDay = Math.min(ws.selectedDay || (isCurrentRealMonth ? now.getDate() : 1), daysInMonth);
+      const defaultWeek = getWeekPaletteForCurrentTheme()[0];
+
+      let cellsHtml = '';
+      for (let i = 0; i < startOffset; i++) {
+        cellsHtml += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStat = stats.dayStats[d - 1] || { pct: 0, week: defaultWeek };
+        const bgTint = dStat.pct > 0 ? dStat.week.soft : 'var(--bg-soft)';
+        const isToday = d === todayDate ? 'today' : '';
+        const isSel = d === selDay ? 'selected-day' : '';
+        cellsHtml += `
+          <button type="button" class="cal-cell ${isToday} ${isSel}" style="background:${bgTint};" onclick="selectCalendarDay(${d})">
+            <span class="cal-day-num">${d}</span>
+            <span class="cal-day-pct" style="color:${dStat.pct > 0 ? varTextDark(dStat.week.week) : 'var(--text-muted)'};">${dStat.pct}%</span>
+          </button>
+        `;
+      }
+      document.getElementById('calDaysGrid').innerHTML = cellsHtml;
+
+      const selectedStat = stats.dayStats[selDay - 1] || { done: 0, total: 0, pct: 0 };
+      const detailEl = document.getElementById('calDetailStrip');
+      detailEl.innerHTML = state.lang === 'mr'
+        ? `<span>📌 तारीख: <strong>${selDay} ${monthName} ${year}</strong></span><span>पूर्ण: <strong>${selectedStat.done} / ${selectedStat.total} (${selectedStat.pct}%)</strong></span>`
+        : `<span>📌 Date: <strong>${selDay} ${monthName} ${year}</strong></span><span>Completed: <strong>${selectedStat.done} / ${selectedStat.total} (${selectedStat.pct}%)</strong></span>`;
+    }
+
+    function renderHeyMorningDashboard() {
+      const ws = getActiveWorkspace();
+      const mData = getCurrentMonthData(ws);
+      const stats = computeStats(mData);
+      const monthName = ws.activeMonth || MONTHS[new Date().getMonth()];
+      const palette = getWeekPaletteForCurrentTheme();
+
+      const ringEl = document.getElementById('mainProgressRing');
+      ringEl.style.setProperty('--main-pct', `${stats.overallPct}%`);
+      document.getElementById('mainRingPctText').textContent = `${stats.overallPct}%`;
+      document.getElementById('mainRingMonthLabel').textContent = monthName;
+      document.getElementById('mainRingFootText').textContent =
+        state.lang === 'mr'
+          ? `${stats.doneSlots} / ${stats.totalSlots} पूर्ण`
+          : `${stats.doneSlots} / ${stats.totalSlots} Completed`;
+
+      document.getElementById('kpiHabitsCountBadge').textContent = `${mData.habits.length} Habits`;
+
+      const barsEl = document.getElementById('weeklyBarsChart');
+      barsEl.innerHTML = stats.weekStats.map(w => `
+        <div class="wbar-col">
+          <div class="wbar-pct">${w.pct}%</div>
+          <div class="wbar-track">
+            <div class="wbar-fill" style="height:${Math.max(w.pct, 4)}%; background:${w.color};"></div>
+          </div>
+          <div class="wbar-label">${w.label}</div>
+        </div>
+      `).join('');
+
+      const top10El = document.getElementById('top10HabitsList');
+      const topList = stats.habitStats.slice(0, 10);
+      if (topList.length === 0) {
+        top10El.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">No habits yet.</div>`;
+      } else {
+        top10El.innerHTML = topList.map(h => `
+          <div class="top10-item">
+            <div class="top10-name" title="${h.name}">${h.name}</div>
+            <div class="mini-prog-track">
+              <div class="mini-prog-fill" style="width:${h.pct}%;"></div>
+            </div>
+            <div class="top10-pct">${h.pct}%</div>
+          </div>
+        `).join('');
+      }
+
+      const filterBar = document.getElementById('weekFilterBar');
+      const allLabel = state.lang === 'mr' ? 'सर्व दिवस (1–31)' : 'All Days (1–31)';
+      filterBar.innerHTML = `
+        <button type="button" class="week-btn ${activeWeekFilter === 'all' ? 'active' : ''}" onclick="setWeekFilter('all')">${allLabel}</button>
+        ${palette.map(w => `
+          <button type="button" class="week-btn ${activeWeekFilter === w.week ? 'active' : ''}" style="border-color:${w.color};" onclick="setWeekFilter(${w.week})">${w.label}</button>
+        `).join('')}
+      `;
+
+      const visibleDays = activeWeekFilter === 'all'
+        ? Array.from({ length: 31 }, (_, i) => i + 1)
+        : (palette.find(w => w.week === activeWeekFilter)?.days || []);
+
+      const headTr = document.getElementById('habitGridHead');
+      headTr.innerHTML = `
+        <th>${state.lang === 'mr' ? 'टास्क / सवय' : 'HABIT / TASK'}</th>
+        ${visibleDays.map(d => {
+          const wk = getWeekInfoForDay(d);
+          return `<th style="background:${wk.soft}; color:${varTextDark(wk.week)};">${d}</th>`;
+        }).join('')}
+      `;
+
+      const bodyEl = document.getElementById('habitGridBody');
+      if (mData.habits.length === 0) {
+        bodyEl.innerHTML = `<tr><td colspan="${visibleDays.length + 1}" style="padding:18px; color:var(--text-muted);">${state.lang === 'mr' ? 'कृपया वरून नवीन सवय/टास्क जोडा.' : 'Add a daily habit above to start tracking.'}</td></tr>`;
+      } else {
+        bodyEl.innerHTML = mData.habits.map(h => `
+          <tr>
+            <td>
+              <div class="task-cell-wrap">
+                <span class="task-cell-title">${h.name}</span>
+                <span class="mini-actions">
+                  <button type="button" class="icon-btn" onclick="editDailyHabit('${h.id}')">✏️</button>
+                  <button type="button" class="icon-btn" onclick="deleteDailyHabit('${h.id}')">🗑️</button>
+                </span>
+              </div>
+            </td>
+            ${visibleDays.map(d => {
+              const wk = getWeekInfoForDay(d);
+              const checked = Boolean(mData.checks[`${h.id}_d${d}`]);
+              return `
+                <td>
+                  <button
+                    type="button"
+                    class="hbox-btn ${checked ? 'done' : ''}"
+                    style="--box-color:${wk.color};"
+                    onclick="toggleHabitDay('${h.id}', ${d})"
+                    aria-label="Day ${d} ${h.name}"
+                  >${checked ? '✓' : ''}</button>
+                </td>
+              `;
+            }).join('')}
+          </tr>
+        `).join('');
+      }
+
+      const dailyProgEl = document.getElementById('dailyProgressList');
+      dailyProgEl.innerHTML = stats.dayStats.map(item => `
+        <div class="day-prog-row">
+          <div class="day-prog-label">Day ${item.day}</div>
+          <div class="day-prog-track">
+            <div class="day-prog-fill" style="width:${item.pct}%; background:${item.week.color};"></div>
+          </div>
+          <div class="day-prog-pct">${item.pct}%</div>
+        </div>
+      `).join('');
+
+      const wtGrid = document.getElementById('weeklyTargetsGrid');
+      wtGrid.innerHTML = stats.weekStats.map(w => `
+        <div class="wt-card" style="--wt-color:${w.color};">
+          <div class="wt-title">${w.label.toUpperCase()}</div>
+          <div class="wt-ring" style="--wt-color:${w.color}; --pct:${w.pct}%;">
+            <div class="wt-ring-inner">${w.pct}%</div>
+          </div>
+          <div style="font-size:11px; font-weight:700; color:var(--text-muted);">
+            ${w.done}/${w.possible} ${state.lang === 'mr' ? 'पूर्ण' : 'done'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function varTextDark(weekNum) {
+      if (weekNum === 1) return darkenHex(state.themeColor || '#48b5a3', 0.55);
+      const map = { 2: '#9c2c2a', 3: '#1d5f8a', 4: '#54389c', 5: '#8f4d14' };
+      return map[weekNum] || '#23201e';
+    }
+
+    function setWeekFilter(wk) {
+      activeWeekFilter = wk;
+      renderHeyMorningDashboard();
+    }
+
+    function renderManualTasks() {
+      const ws = getActiveWorkspace();
+      const list = document.getElementById('manualTasksList');
+      const mDone = ws.manualTasks.filter(t => t.done).length;
+      const mTot = ws.manualTasks.length;
+      document.getElementById('manualTasksCountBadge').textContent = `${mDone} / ${mTot}`;
+
+      if (!ws.manualTasks || ws.manualTasks.length === 0) {
+        list.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">${state.lang === 'mr' ? 'अजून कोणतेही मॅन्युअल काम जोडलेले नाही.' : 'No manual tasks added yet.'}</div>`;
+        return;
+      }
+      list.innerHTML = ws.manualTasks.map(item => `
+        <div class="task-item ${item.done ? 'completed' : ''}">
+          <label style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleManualTask('${item.id}')" />
+            <span class="task-text" style="font-weight:700; font-size:13px;">${item.text}</span>
+            <span class="badge ${item.priority}">${item.priority.toUpperCase()}</span>
+          </label>
+          <button type="button" class="icon-btn" onclick="deleteManualTask('${item.id}')">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    function renderTimetable() {
+      const ws = getActiveWorkspace();
+      const list = document.getElementById('timetableList');
+      const now = new Date();
+      const curHHMM = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+      if (!ws.timetable || ws.timetable.length === 0) {
+        list.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">No timetable slots added.</div>`;
+        return;
+      }
+
+      list.innerHTML = ws.timetable.map(slot => `
+        <div class="slot-card ${slot.enabled && slot.time === curHHMM ? 'active-slot' : ''}">
+          <div>
+            <strong style="font-size:15px;">⏰ ${slot.time}</strong>
+            <span style="font-weight:700; margin-left:8px;">${slot.task}</span>
+            <span class="badge" style="margin-left:8px;">${slot.days}</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="icon-btn" onclick="toggleTimetableSlot('${slot.id}')">
+              ${slot.enabled ? '🔔 ON' : '🔕 OFF'}
+            </button>
+            <button type="button" class="icon-btn" onclick="deleteTimetableSlot('${slot.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderOwnerAdminPanel() {
+      const isOwner = state.session.role === 'owner';
+      const notice = document.getElementById('ownerRestrictedNotice');
+      const container = document.getElementById('adminRecordsContainer');
+
+      if (!isOwner) {
+        notice.textContent = state.lang === 'mr'
+          ? 'हा विभाग फक्त मालक (Harshvardhan Ingole Patil) यांच्यासाठी आहे. तुम्हाला फक्त तुमचा स्वतःचाच डेटा व बॅकअप दिसतो.'
+          : 'This summary panel is restricted to Owner (Harshvardhan Ingole Patil). You can only view and back up your own data.';
+        notice.classList.remove('hidden');
+        container.innerHTML = '';
+        return;
+      }
+
+      notice.classList.add('hidden');
+      if (!state.admins || state.admins.length === 0) {
+        container.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">${state.lang === 'mr' ? 'अजून कोणताही Admin नोंदणीकृत नाही.' : 'No Admins registered yet.'}</div>`;
+        return;
+      }
+
+      container.innerHTML = state.admins.map(adm => {
+        const aSpace = state.workspaces.admins[adm.name] || createDefaultWorkspaceData();
+        const aMonth = getCurrentMonthData(aSpace);
+        const aStats = computeStats(aMonth);
+        const manualDone = aSpace.manualTasks.filter(t => t.done).length;
+        const manualTotal = aSpace.manualTasks.length;
+
+        const completedHabitNames = aStats.habitStats
+          .filter(h => h.done > 0)
+          .map(h => `${h.name} (${h.pct}%)`);
+
+        return `
+          <div class="admin-box">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <strong>👤 ${adm.name}</strong>
+              <span class="badge" style="background:var(--theme-primary-soft); color:var(--theme-primary-dark);">
+                Overall: ${aStats.overallPct}% (${aStats.doneSlots}/${aStats.totalSlots})
+              </span>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted);">
+              <strong>Month:</strong> ${aSpace.activeMonth} •
+              <strong>Manual Tasks Done:</strong> ${manualDone}/${manualTotal} •
+              <strong>Registered:</strong> ${adm.registeredAt}
+            </div>
+            <div class="summary-pills">
+              ${aStats.weekStats.map(w => `<span class="badge" style="background:${w.soft}; color:${varTextDark(w.week)};">${w.label}: ${w.pct}%</span>`).join('')}
+            </div>
+            <div style="margin-top:8px; font-size:12px;">
+              <strong>Completed Tasks Summary:</strong>
+              ${completedHabitNames.length > 0 ? completedHabitNames.join(' • ') : 'None yet'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function requestBrowserNotificationPermission() {
+      if (!('Notification' in window)) {
+        showSettingsFeedback(
+          state.lang === 'mr' ? 'या ब्राउझरमध्ये सिस्टम नोटिफिकेशन उपलब्ध नाही; इन-अ‍ॅप अलार्म चालू आहे.' : 'Browser notifications not supported; in-app alerts are active.'
+        );
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        showSettingsFeedback(
+          state.lang === 'mr'
+            ? `नोटिफिकेशन स्थिती: ${perm}`
+            : `Notification permission: ${perm}`
+        );
+      });
+    }
+
+    function changeRingtoneType(type) {
+      state.ringtoneType = type;
+      saveState();
+      showSettingsFeedback(
+        state.lang === 'mr' ? `रिंगटोन बदलली: ${type}` : `Ringtone set to: ${type}`
+      );
+    }
+
+    function handleCustomRingtoneUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 2.5 * 1024 * 1024) {
+        showSettingsFeedback(
+          state.lang === 'mr' ? 'कृपया २.५ MB पेक्षा लहान ऑडिओ फाइल निवडा.' : 'Please choose an audio file under 2.5 MB.',
+          true
+        );
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.customRingtoneDataUrl = reader.result;
+        state.customRingtoneName = file.name;
+        state.ringtoneType = 'custom';
+        saveState();
+        document.getElementById('ringtoneSelect').value = 'custom';
+        showSettingsFeedback(
+          state.lang === 'mr' ? `कस्टम रिंगटोन सेव्ह झाली: ${file.name}` : `Custom ringtone saved: ${file.name}`
+        );
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleAlarmSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      applyLanguage();
+    }
+
+    function playSelectedRingtone() {
+      if (!state.soundEnabled) return;
+      try {
+        if (state.ringtoneType === 'custom' && state.customRingtoneDataUrl) {
+          if (!customAudioPlayer) customAudioPlayer = new Audio();
+          customAudioPlayer.src = state.customRingtoneDataUrl;
+          customAudioPlayer.currentTime = 0;
+          customAudioPlayer.play().catch(() => {});
+          return;
+        }
+
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const notes = state.ringtoneType === 'digital'
+          ? [980, 980, 740, 980]
+          : state.ringtoneType === 'bell'
+            ? [659.25, 783.99, 1046.5]
+            : [523.25, 659.25, 783.99, 1046.5];
+
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = state.ringtoneType === 'digital' ? 'square' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.14, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.15);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.16);
+        });
+      } catch (e) {}
+    }
+
+    function fireSystemNotification(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
+    }
+
+    function showAlarmBanner(title, body) {
+      document.getElementById('alarmBannerTitle').textContent = title;
+      document.getElementById('alarmBannerBody').textContent = body;
+      document.getElementById('alarmBanner').classList.remove('hidden');
+      playSelectedRingtone();
+      fireSystemNotification(title, body);
+    }
+
+    function dismissAlarm() {
+      document.getElementById('alarmBanner').classList.add('hidden');
+    }
+
+    function triggerTestAlarm() {
+      showAlarmBanner(
+        '⏰ HI Notification & Ringtone Test',
+        state.lang === 'mr'
+          ? `रिंगटोन (${state.ringtoneType}) आणि नोटिफिकेशन सुरू आहे!`
+          : `Ringtone (${state.ringtoneType}) & notification test triggered!`
+      );
+    }
+
+    function checkScheduledAlarms() {
+      renderCurrentDateLabels();
+      if (!state.session.unlocked) return;
+      const ws = getActiveWorkspace();
+      const now = new Date();
+      const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const minuteKey = `${now.toDateString()}_${hhmm}`;
+      if (state.lastAlarmMinuteKey === minuteKey) return;
+
+      const matched = ws.timetable.find(s => s.enabled && s.time === hhmm);
+      if (matched) {
+        state.lastAlarmMinuteKey = minuteKey;
+        saveState();
+        showAlarmBanner(`⏰ ${matched.time} — ${matched.task}`, `Repeat: ${matched.days}`);
+      }
+      renderTimetable();
+    }
+
+    function exportBackupForCurrentUser() {
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      if (state.session.role === 'owner') {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          role: 'owner',
+          owner: state.owner,
+          admins: state.admins,
+          workspaces: state.workspaces
+        };
+        downloadJsonFile(payload, `hi-my-goals-owner-backup-${dateStamp}.json`);
+        showSettingsFeedback(
+          state.lang === 'mr' ? 'संपूर्ण Owner बॅकअप फाइल डाउनलोड झाली.' : 'Full Owner JSON backup downloaded.'
+        );
+      } else {
+        const adminName = state.session.adminName || 'admin';
+        const safeSlug = adminName.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+        const ws = getActiveWorkspace();
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          role: 'admin',
+          adminName,
+          workspace: ws
+        };
+        downloadJsonFile(payload, `hi-my-goals-admin-${safeSlug}-backup-${dateStamp}.json`);
+        showSettingsFeedback(
+          state.lang === 'mr'
+            ? `${adminName} यांचा स्वतःचा डेटा बॅकअप डाउनलोड झाला.`
+            : `Downloaded backup for Admin: ${adminName}.`
+        );
+      }
+    }
+
+    function downloadJsonFile(dataObj, filename) {
+      const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetEntireApp() {
+      if (state.session.role !== 'owner') return;
+      const confirmMsg = state.lang === 'mr'
+        ? 'संपूर्ण ॲप डेटा रीसेट करायचा आहे का?'
+        : 'Reset entire app data to defaults?';
+      if (!confirm(confirmMsg)) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = createInitialState();
+      saveState();
+      lockApp();
+    }
+
+    function showSettingsFeedback(msg, isError = false) {
+      const box = document.getElementById('settingsFeedback');
+      box.textContent = msg;
+      box.className = 'msg-box ' + (isError ? 'msg-err' : 'msg-ok');
+      box.classList.remove('hidden');
+    }
+
+    function renderAll() {
+      const isOwner = state.session.role === 'owner';
+      applyThemeColor(state.themeColor || '#48b5a3', false);
+      applyDeviceMode();
+      renderCurrentDateLabels();
+      renderCustomBranding();
+      document.getElementById('ownerBrandingBox').classList.toggle('hidden', !isOwner);
+      document.getElementById('ownerOnlyResetRow').classList.toggle('hidden', !isOwner);
+      renderHeaderBadges();
+      renderCalendar();
+      renderHeyMorningDashboard();
+      renderManualTasks();
+      renderTimetable();
+      if (currentView === 'owner-admin') renderOwnerAdminPanel();
+    }
+
+    applyThemeColor(state.themeColor || '#48b5a3', false);
+    applyDeviceMode();
+    applyLanguage();
+    renderCurrentDateLabels();
+    if (state.session.unlocked) {
+      enterApp();
+    } else {
+      switchAuthTab('owner');
+    }
+    setInterval(checkScheduledAlarms, 15000);
+  </script>
+</body>
+</html>
